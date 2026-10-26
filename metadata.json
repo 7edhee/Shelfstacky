@@ -1,0 +1,6 @@
+{
+  "name": "DOSBox Studio - C/C++/C# Templates & Retro Runner",
+  "description": "Comprehensive DOSBox C/C++/C# code templates, Mode 13h VGA graphics, demoscene, retro CRT DOS runner, custom accounts, snippet sharing, and instant download.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

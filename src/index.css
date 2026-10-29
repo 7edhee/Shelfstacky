@@ -1,48 +1,75 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --color-primary: #3D52A0;
+    --color-secondary: #7091E6;
+    --color-muted: #8697C4;
+    --color-accent: #ADBBDA;
+    --color-bg: #EDE8F5;
+    --color-text-dark: #1E2548;
+  }
+
   body {
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: #09090b;
-    color: #f4f4f5;
+    background-color: #EDE8F5;
+    color: #1E2548;
   }
 
   code, pre, .font-mono {
-    font-family: "Fira Code", "VT323", monospace, "Courier New", Courier;
+    font-family: "Fira Code", monospace, "Courier New", Courier;
   }
 }
 
-/* CRT Screen Curvature Simulation */
-.crt-curvature {
-  border-radius: 12px;
-  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.95), 0 0 20px rgba(0, 0, 0, 0.8);
-  transform: perspective(1000px) scale(0.99);
+/* Custom Palette Utility Classes */
+.bg-foundations-bg { background-color: #EDE8F5; }
+.bg-foundations-accent { background-color: #ADBBDA; }
+.bg-foundations-muted { background-color: #8697C4; }
+.bg-foundations-secondary { background-color: #7091E6; }
+.bg-foundations-primary { background-color: #3D52A0; }
+
+.text-foundations-primary { color: #3D52A0; }
+.text-foundations-secondary { color: #7091E6; }
+.text-foundations-muted { color: #8697C4; }
+.text-foundations-dark { color: #1E2548; }
+
+.border-foundations-accent { border-color: #ADBBDA; }
+.border-foundations-secondary { border-color: #7091E6; }
+.border-foundations-primary { border-color: #3D52A0; }
+
+/* Architectural 3D Cube / Block Styling */
+.block-pedestal {
+  background: linear-gradient(135deg, #FFFFFF 0%, #EDE8F5 100%);
+  box-shadow: 0 10px 30px -5px rgba(61, 82, 160, 0.12), 0 0 0 1px rgba(173, 187, 218, 0.4);
 }
 
-/* CRT Color Filters */
+.floating-card-shadow {
+  box-shadow: 0 14px 34px -6px rgba(61, 82, 160, 0.15), 0 2px 8px rgba(61, 82, 160, 0.08);
+}
+
+/* CRT Screen Simulation */
+.crt-curvature {
+  border-radius: 12px;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8), 0 8px 24px rgba(61, 82, 160, 0.2);
+}
+
 .crt-amber {
-  filter: sepia(1) saturate(6) hue-rotate(5deg) brightness(1.1) contrast(1.2);
+  filter: sepia(1) saturate(5) hue-rotate(5deg) brightness(1.1);
 }
 
 .crt-green {
-  filter: sepia(1) saturate(7) hue-rotate(85deg) brightness(1.15) contrast(1.25);
+  filter: sepia(1) saturate(6) hue-rotate(85deg) brightness(1.1);
 }
 
-/* Scanline Animation */
 @keyframes scanline {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(1000%);
-  }
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
 }
 
 .animate-scanline {
   animation: scanline 8s linear infinite;
 }
 
-/* Pixelated canvas rendering for crisp DOS graphics */
 .image-rendering-pixelated {
   image-rendering: -moz-crisp-edges;
   image-rendering: -webkit-crisp-edges;
@@ -50,18 +77,18 @@
   image-rendering: crisp-edges;
 }
 
-/* Subtle scrollbar */
+/* Minimalist Scrollbar styled in periwinkle */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #EDE8F5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #ADBBDA;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #8697C4;
 }

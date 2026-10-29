@@ -40,40 +40,40 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-100">
-      <div className="relative w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-xl shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E2548]/40 backdrop-blur-md animate-in fade-in duration-100">
+      <div className="relative w-full max-w-md bg-white border border-[#ADBBDA] rounded-3xl shadow-2xl overflow-hidden block-pedestal">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800 bg-zinc-950/80">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#ADBBDA]/60 bg-[#EDE8F5]/60">
           <div className="flex items-center gap-2">
-            <Keyboard className="w-4 h-4 text-emerald-400" />
-            <h2 className="text-sm font-semibold text-zinc-100">
-              Keyboard Shortcuts
+            <Keyboard className="w-5 h-5 text-[#3D52A0]" />
+            <h2 className="text-sm font-extrabold font-sans text-[#1E2548]">
+              ShelfStacky Shortcuts
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition"
+            className="p-1.5 rounded-full text-[#8697C4] hover:text-[#1E2548] hover:bg-white transition"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-5 space-y-5 max-h-[70vh] overflow-y-auto font-mono text-xs scrollbar-thin">
+        <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto text-xs">
           {shortcutGroups.map(group => (
             <div key={group.title} className="space-y-2">
-              <h3 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
+              <h3 className="text-[11px] font-sans font-bold text-[#8697C4] uppercase tracking-wider">
                 {group.title}
               </h3>
-              <div className="space-y-1.5 bg-zinc-950/60 rounded-lg p-2.5 border border-zinc-800/60">
+              <div className="space-y-2 bg-[#EDE8F5]/30 rounded-2xl p-3 border border-[#ADBBDA]/50">
                 {group.items.map((item, idx) => (
-                  <div key={idx} className="flex items-center justify-between py-1 text-zinc-300">
-                    <span className="text-xs">{item.description}</span>
+                  <div key={idx} className="flex items-center justify-between py-1 text-[#1E2548] font-sans">
+                    <span className="text-xs font-medium">{item.description}</span>
                     <div className="flex items-center gap-1 shrink-0 ml-3">
                       {item.keys.map((k, kIdx) => (
                         <kbd
                           key={kIdx}
-                          className="px-1.5 py-0.5 bg-zinc-850 border border-zinc-700/80 rounded text-[11px] font-mono text-zinc-200 shadow-xs"
+                          className="px-2 py-0.5 bg-white border border-[#ADBBDA] rounded-md text-[11px] font-mono font-bold text-[#3D52A0] shadow-xs"
                         >
                           {k}
                         </kbd>
@@ -87,11 +87,11 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-2.5 border-t border-zinc-800 bg-zinc-950/80 flex items-center justify-between text-[11px] text-zinc-500 font-mono">
-          <span>Press <kbd className="px-1 py-0.5 bg-zinc-800 rounded text-zinc-300">Esc</kbd> anytime to close</span>
+        <div className="px-6 py-3 border-t border-[#ADBBDA]/40 bg-[#EDE8F5]/40 flex items-center justify-between text-[11px] text-[#8697C4] font-sans">
+          <span>Press <kbd className="px-1.5 py-0.5 bg-white border border-[#ADBBDA] rounded text-[#3D52A0] font-mono">Esc</kbd> anytime to close</span>
           <button
             onClick={onClose}
-            className="px-2.5 py-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded text-xs transition"
+            className="px-3.5 py-1 bg-[#3D52A0] hover:bg-[#324382] text-white rounded-full text-xs font-bold transition shadow-xs"
           >
             Done
           </button>

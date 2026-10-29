@@ -105,8 +105,8 @@ export default function Stepper({
   return (
     <div
       style={containerStyle}
-      className={`mx-auto flex flex-col overflow-hidden transition-all duration-200 text-zinc-100 ${
-        frame ? 'bg-zinc-900 border border-zinc-800 shadow-2xl p-6 sm:p-7' : 'p-2'
+      className={`mx-auto flex flex-col overflow-hidden transition-all duration-200 text-[#1E2548] ${
+        frame ? 'bg-white border border-[#ADBBDA] shadow-2xl p-6 sm:p-7 block-pedestal' : 'p-2'
       } ${className}`}
     >
       {/* Step Indicators Header */}
@@ -134,30 +134,30 @@ export default function Stepper({
                     <div
                       className={`w-2.5 h-2.5 rounded-full transition-all ${
                         isCurrent
-                          ? 'bg-emerald-500 scale-125'
+                          ? 'bg-[#3D52A0] scale-125'
                           : isCompleted
-                          ? 'bg-emerald-600/70'
-                          : 'bg-zinc-750'
+                          ? 'bg-[#7091E6]'
+                          : 'bg-[#ADBBDA]'
                       }`}
                     />
                   ) : indicator === 'bars' ? (
                     <div
                       className={`h-1.5 w-8 rounded-full transition-all ${
                         isCurrent
-                          ? 'bg-emerald-500'
+                          ? 'bg-[#3D52A0]'
                           : isCompleted
-                          ? 'bg-emerald-600'
-                          : 'bg-zinc-800'
+                          ? 'bg-[#7091E6]'
+                          : 'bg-[#EDE8F5]'
                       }`}
                     />
                   ) : (
                     <div
-                      className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold transition-all ${
+                      className={`w-7 h-7 rounded-full flex items-center justify-center font-sans text-xs font-bold transition-all ${
                         isCurrent
-                          ? 'bg-emerald-500 text-zinc-950 ring-2 ring-emerald-500/30'
+                          ? 'bg-[#3D52A0] text-white ring-2 ring-[#7091E6]/40'
                           : isCompleted
-                          ? 'bg-zinc-800 text-emerald-400 border border-emerald-500/40'
-                          : 'bg-zinc-950 text-zinc-500 border border-zinc-800'
+                          ? 'bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA]'
+                          : 'bg-white text-[#8697C4] border border-[#ADBBDA]/60'
                       }`}
                     >
                       {isCompleted ? <Check className="w-3.5 h-3.5 stroke-[2.5]" /> : stepNum}
@@ -167,8 +167,8 @@ export default function Stepper({
                   {/* Title Label */}
                   {step.props.title && orientation !== 'vertical' && (
                     <span
-                      className={`text-xs font-mono font-medium hidden sm:inline transition ${
-                        isCurrent ? 'text-zinc-100 font-bold' : isCompleted ? 'text-zinc-400' : 'text-zinc-600'
+                      className={`text-xs font-sans font-medium hidden sm:inline transition ${
+                        isCurrent ? 'text-[#1E2548] font-bold' : isCompleted ? 'text-[#3D52A0]' : 'text-[#8697C4]'
                       }`}
                     >
                       {step.props.title}
@@ -180,7 +180,7 @@ export default function Stepper({
                 {idx < totalSteps - 1 && orientation === 'horizontal' && (
                   <div
                     className={`flex-1 h-0.5 mx-1 transition-colors ${
-                      stepNum < currentStep ? 'bg-emerald-500/60' : 'bg-zinc-800'
+                      stepNum < currentStep ? 'bg-[#7091E6]' : 'bg-[#ADBBDA]/40'
                     }`}
                   />
                 )}
@@ -208,15 +208,15 @@ export default function Stepper({
 
       {/* Footer Navigation Buttons */}
       {showFooter && (
-        <div className="flex items-center justify-between pt-6 mt-6 border-t border-zinc-800/80">
+        <div className="flex items-center justify-between pt-6 mt-6 border-t border-[#ADBBDA]/50">
           <button
             type="button"
             onClick={handleBack}
             disabled={currentStep === 1}
-            className={`flex items-center gap-1 px-4 py-2 rounded-lg font-mono text-xs font-medium transition ${
+            className={`flex items-center gap-1 px-4 py-2 rounded-full text-xs font-sans font-medium transition ${
               currentStep === 1
                 ? 'opacity-0 pointer-events-none'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
+                : 'text-[#8697C4] hover:text-[#1E2548] hover:bg-[#EDE8F5]'
             }`}
           >
             <ChevronLeft className="w-4 h-4" />
@@ -226,7 +226,7 @@ export default function Stepper({
           <button
             type="button"
             onClick={handleNext}
-            className="flex items-center gap-1 px-5 py-2 rounded-lg font-mono text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-zinc-950 transition shadow-md shadow-emerald-950/40 active:scale-95"
+            className="flex items-center gap-1 px-5 py-2 rounded-full text-xs font-sans font-bold bg-[#3D52A0] hover:bg-[#324382] text-white transition shadow-md shadow-[#3D52A0]/20 active:scale-95"
           >
             <span>{currentStep === totalSteps ? completeButtonText : nextButtonText}</span>
             {currentStep < totalSteps && <ChevronRight className="w-4 h-4" />}

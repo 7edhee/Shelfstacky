@@ -1,6 +1,8 @@
 import { Snippet } from '../types';
+import { ADDITIONAL_TEMPLATES } from './moreTemplates';
+import { EXTENDED_TEMPLATES } from './extendedLibrary';
 
-export const OFFICIAL_TEMPLATES: Snippet[] = [
+const BASE_TEMPLATES: Snippet[] = [
   {
     id: 'tpl-mode13h-starter',
     title: 'Mode 13h (320x200 256 Colors) Direct Memory Access',
@@ -13,7 +15,7 @@ export const OFFICIAL_TEMPLATES: Snippet[] = [
     author: {
       username: 'dosmaster',
       displayName: 'DOS Architecture Team',
-      avatar: '💾'
+      avatar: 'disk'
     },
     forksCount: 142,
     downloadsCount: 890,
@@ -180,7 +182,7 @@ echo Build failed. Check compiler errors.
     author: {
       username: 'pixelcrafter',
       displayName: 'Alexandre Voronoff',
-      avatar: '🕹️'
+      avatar: 'gamepad'
     },
     forksCount: 98,
     downloadsCount: 654,
@@ -354,7 +356,7 @@ CUBE3D.EXE
     author: {
       username: 'carmack_fan',
       displayName: 'John C. Demos',
-      avatar: '🏰'
+      avatar: 'castle'
     },
     forksCount: 215,
     downloadsCount: 1420,
@@ -445,7 +447,7 @@ RAYCAST.EXE
     author: {
       username: 'demoscener',
       displayName: 'Janne J.',
-      avatar: '🔥'
+      avatar: 'flame'
     },
     forksCount: 167,
     downloadsCount: 1120,
@@ -558,7 +560,7 @@ FIRE.EXE
     author: {
       username: 'beeper_guru',
       displayName: 'Ken B.',
-      avatar: '🔊'
+      avatar: 'speaker'
     },
     forksCount: 84,
     downloadsCount: 540,
@@ -668,7 +670,7 @@ SPEAKER.EXE
     author: {
       username: 'csharp_arch',
       displayName: 'Erik Lindqvist',
-      avatar: '⚡'
+      avatar: 'zap'
     },
     forksCount: 76,
     downloadsCount: 490,
@@ -785,7 +787,7 @@ echo Launching C# Micro Kernel...
     author: {
       username: 'psycho_coder',
       displayName: 'Markus V.',
-      avatar: '🌀'
+      avatar: 'plasma'
     },
     forksCount: 110,
     downloadsCount: 790,
@@ -885,7 +887,7 @@ PLASMA.EXE
     author: {
       username: 'cosmic_coder',
       displayName: 'Stella V.',
-      avatar: '✨'
+      avatar: 'sparkles'
     },
     forksCount: 95,
     downloadsCount: 620,
@@ -1001,7 +1003,7 @@ STARS.EXE
     author: {
       username: 'automata_fan',
       displayName: 'Dr. John H.',
-      avatar: '🧬'
+      avatar: 'dna'
     },
     forksCount: 68,
     downloadsCount: 420,
@@ -1107,4 +1109,10 @@ LIFE.EXE
       }
     ]
   }
+];
+
+export const OFFICIAL_TEMPLATES: Snippet[] = [
+  ...BASE_TEMPLATES,
+  ...ADDITIONAL_TEMPLATES,
+  ...EXTENDED_TEMPLATES
 ];

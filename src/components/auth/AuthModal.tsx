@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { User } from '../../types';
 import { StorageService } from '../../services/storage';
 import { pcSpeaker } from '../../services/audio';
-import { X, UserPlus, LogIn, AlertCircle, CheckCircle, ShieldCheck, KeyRound } from 'lucide-react';
+import { X, UserPlus, LogIn, AlertCircle, ShieldCheck, KeyRound } from 'lucide-react';
+import { MonochromeIcon } from '../common/MonochromeIcon';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -11,7 +12,7 @@ interface AuthModalProps {
   initialMode?: 'login' | 'register';
 }
 
-const AVATARS = ['💾', '🕹️', '🏰', '🔥', '🔊', '🌀', '✨', '⚡', '🤖', '👾', '💻', '🧙'];
+const AVATARS = ['disk', 'gamepad', 'castle', 'flame', 'speaker', 'plasma', 'sparkles', 'zap', 'bot', 'cpu', 'monitor', 'wand'];
 
 export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
@@ -23,7 +24,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
-  const [selectedAvatar, setSelectedAvatar] = useState('💾');
+  const [selectedAvatar, setSelectedAvatar] = useState('disk');
   const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
@@ -56,36 +57,36 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="relative w-full max-w-md bg-zinc-900 border border-zinc-750 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E2548]/40 backdrop-blur-md">
+      <div className="relative w-full max-w-md bg-white border border-[#ADBBDA] rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 block-pedestal">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-950">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#ADBBDA]/60 bg-[#EDE8F5]/60">
           <div className="flex items-center gap-2">
-            <KeyRound className="w-5 h-5 text-emerald-400" />
-            <h2 className="text-base font-bold font-mono text-zinc-100">
-              {mode === 'register' ? 'Create Account (No Email Required)' : 'Sign In to DOSBox Studio'}
+            <KeyRound className="w-5 h-5 text-[#3D52A0]" />
+            <h2 className="text-base font-extrabold font-sans text-[#1E2548]">
+              {mode === 'register' ? 'Create Account (No Email Required)' : 'Sign In to ShelfStacky'}
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition"
+            className="p-1.5 rounded-full text-[#8697C4] hover:text-[#1E2548] hover:bg-white transition"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Toggle */}
-        <div className="grid grid-cols-2 p-1.5 m-4 bg-zinc-950 rounded-lg border border-zinc-800 text-xs font-mono">
+        <div className="grid grid-cols-2 p-1.5 mx-6 mt-5 bg-[#EDE8F5] rounded-full border border-[#ADBBDA]/60 text-xs font-sans">
           <button
             type="button"
             onClick={() => {
               setMode('register');
               setError(null);
             }}
-            className={`py-2 rounded-md font-bold transition flex items-center justify-center gap-1.5 ${
+            className={`py-2 rounded-full font-bold transition flex items-center justify-center gap-1.5 ${
               mode === 'register'
-                ? 'bg-emerald-600 text-zinc-950 shadow'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#3D52A0] text-white shadow-xs'
+                : 'text-[#8697C4] hover:text-[#1E2548]'
             }`}
           >
             <UserPlus className="w-3.5 h-3.5" />
@@ -97,10 +98,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               setMode('login');
               setError(null);
             }}
-            className={`py-2 rounded-md font-bold transition flex items-center justify-center gap-1.5 ${
+            className={`py-2 rounded-full font-bold transition flex items-center justify-center gap-1.5 ${
               mode === 'login'
-                ? 'bg-emerald-600 text-zinc-950 shadow'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#3D52A0] text-white shadow-xs'
+                : 'text-[#8697C4] hover:text-[#1E2548]'
             }`}
           >
             <LogIn className="w-3.5 h-3.5" />
@@ -109,14 +110,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="px-6 pb-6 space-y-4">
-          <div className="flex items-center gap-2 p-2.5 bg-emerald-950/40 border border-emerald-800/40 rounded-lg text-[11px] font-mono text-emerald-300">
-            <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-400" />
+        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <div className="flex items-center gap-2.5 p-3 bg-[#EDE8F5] border border-[#ADBBDA] rounded-2xl text-[11px] font-sans text-[#3D52A0] font-medium">
+            <ShieldCheck className="w-4 h-4 shrink-0 text-[#3D52A0]" />
             <span>Zero email collection. Pure username + password authentication for retro privacy.</span>
           </div>
 
           {error && (
-            <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-lg flex items-center gap-2 text-xs font-mono text-red-400">
+            <div className="p-3 bg-red-50 border border-red-200 rounded-2xl flex items-center gap-2 text-xs font-sans text-red-600 font-medium">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -124,17 +125,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           {/* Username */}
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-zinc-300">
-              Username <span className="text-emerald-400">*</span>
+            <label className="text-xs font-sans font-semibold text-[#1E2548]">
+              Username <span className="text-[#3D52A0]">*</span>
             </label>
             <div className="relative">
-              <span className="absolute left-3 top-2.5 text-zinc-500 font-mono text-xs">@</span>
+              <span className="absolute left-3.5 top-2.5 text-[#8697C4] font-sans text-xs">@</span>
               <input
                 type="text"
                 value={username}
                 onChange={e => setUsername(e.target.value)}
                 placeholder="commander_keen"
-                className="w-full pl-8 pr-3 py-2 bg-zinc-950 border border-zinc-750 rounded-lg text-sm text-zinc-100 font-mono focus:outline-none focus:border-emerald-500"
+                className="w-full pl-8 pr-3.5 py-2.5 bg-[#EDE8F5]/30 border border-[#ADBBDA] rounded-xl text-sm text-[#1E2548] font-sans focus:outline-none focus:border-[#3D52A0]"
                 required
                 autoFocus
               />
@@ -143,15 +144,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           {/* Password */}
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-zinc-300">
-              Custom Password <span className="text-emerald-400">*</span>
+            <label className="text-xs font-sans font-semibold text-[#1E2548]">
+              Custom Password <span className="text-[#3D52A0]">*</span>
             </label>
             <input
               type="password"
               value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3 py-2 bg-zinc-950 border border-zinc-750 rounded-lg text-sm text-zinc-100 font-mono focus:outline-none focus:border-emerald-500"
+              className="w-full px-3.5 py-2.5 bg-[#EDE8F5]/30 border border-[#ADBBDA] rounded-xl text-sm text-[#1E2548] font-sans focus:outline-none focus:border-[#3D52A0]"
               required
             />
           </div>
@@ -160,20 +161,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <>
               {/* Optional Display Name */}
               <div className="space-y-1.5">
-                <label className="text-xs font-mono text-zinc-300">Display Name (Optional)</label>
+                <label className="text-xs font-sans font-semibold text-[#1E2548]">Display Name (Optional)</label>
                 <input
                   type="text"
                   value={displayName}
                   onChange={e => setDisplayName(e.target.value)}
                   placeholder="Billy Blaze"
-                  className="w-full px-3 py-2 bg-zinc-950 border border-zinc-750 rounded-lg text-sm text-zinc-100 font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3.5 py-2.5 bg-[#EDE8F5]/30 border border-[#ADBBDA] rounded-xl text-sm text-[#1E2548] font-sans focus:outline-none focus:border-[#3D52A0]"
                 />
               </div>
 
               {/* Avatar Selector */}
               <div className="space-y-1.5">
-                <label className="text-xs font-mono text-zinc-300">Retro Avatar</label>
-                <div className="flex flex-wrap gap-2 p-2 bg-zinc-950 border border-zinc-800 rounded-lg">
+                <label className="text-xs font-sans font-bold text-[#1E2548]">Retro Monochrome Avatar</label>
+                <div className="flex flex-wrap gap-2 p-2 bg-[#EDE8F5]/30 border border-[#ADBBDA] rounded-2xl">
                   {AVATARS.map(avatar => (
                     <button
                       key={avatar}
@@ -182,13 +183,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         setSelectedAvatar(avatar);
                         pcSpeaker.beep(700, 20, 0.1);
                       }}
-                      className={`w-9 h-9 flex items-center justify-center text-lg rounded-md transition ${
+                      className={`w-9 h-9 flex items-center justify-center rounded-xl transition ${
                         selectedAvatar === avatar
-                          ? 'bg-emerald-600/30 border border-emerald-500 scale-110 shadow'
-                          : 'hover:bg-zinc-800'
+                          ? 'bg-white border-2 border-[#3D52A0] text-[#3D52A0] scale-110 shadow-xs'
+                          : 'hover:bg-white/60 text-[#8697C4] hover:text-[#3D52A0]'
                       }`}
+                      title={avatar}
                     >
-                      {avatar}
+                      <MonochromeIcon name={avatar} className="w-4 h-4" />
                     </button>
                   ))}
                 </div>
@@ -199,7 +201,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full mt-2 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-zinc-950 font-mono text-sm font-bold rounded-lg transition shadow-lg shadow-emerald-950/40 active:scale-[0.98]"
+            className="w-full mt-2 py-3 bg-[#3D52A0] hover:bg-[#324382] text-white font-sans text-sm font-bold rounded-full transition shadow-md shadow-[#3D52A0]/25 active:scale-[0.98]"
           >
             {mode === 'register' ? 'CREATE RETRO ACCOUNT' : 'SIGN IN'}
           </button>

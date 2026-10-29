@@ -1,6 +1,6 @@
 {
-  "name": "DOSBox Studio - C/C++/C# Templates & Retro Runner",
-  "description": "Comprehensive DOSBox C/C++/C# code templates, Mode 13h VGA graphics, demoscene, retro CRT DOS runner, custom accounts, snippet sharing, and instant download.",
+  "name": "ShelfStacky - DOSBox Code Stacks & Retro Templates",
+  "description": "ShelfStacky - Curated DOSBox x86 code stacks, Mode 13h VGA templates, demoscene routines, retro CRT runner, and dosbox.conf presets.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -14,7 +14,7 @@ const INITIAL_USERS: User[] = [
     id: 'user-dosmaster',
     username: 'dosmaster',
     displayName: 'DOS Architecture Team',
-    avatar: '💾',
+    avatar: 'disk',
     bio: 'Archiving classic x86 real-mode and protected-mode C/C++ graphics routines.',
     createdAt: '2026-01-01T00:00:00Z',
     collections: ['col-classic-mode13h']
@@ -23,7 +23,7 @@ const INITIAL_USERS: User[] = [
     id: 'user-retrodev',
     username: 'retro_coder',
     displayName: 'Retro Hacker 99',
-    avatar: '🕹️',
+    avatar: 'gamepad',
     bio: 'Writing Turbo C, DJGPP and demoscene effects for retro hardware.',
     createdAt: '2026-01-10T00:00:00Z',
     collections: ['col-demoscene-favorites']
@@ -36,7 +36,7 @@ const INITIAL_COLLECTIONS: Collection[] = [
     userId: 'user-dosmaster',
     name: 'VGA Mode 13h Essentials',
     description: 'Foundational graphics memory techniques, double buffering, and palette cycling.',
-    icon: '🎨',
+    icon: 'palette',
     snippetIds: ['tpl-mode13h-starter', 'tpl-plasma-demoscene', 'tpl-starfield-warp'],
     createdAt: '2026-01-15T00:00:00Z'
   },
@@ -45,7 +45,7 @@ const INITIAL_COLLECTIONS: Collection[] = [
     userId: 'user-retrodev',
     name: 'Demoscene Legends',
     description: 'Classic 90s party effects: 3D wireframe, fire, and raycasters.',
-    icon: '⚡',
+    icon: 'zap',
     snippetIds: ['tpl-3d-cube-c', 'tpl-fire-demoscene', 'tpl-wolfenstein-raycaster'],
     createdAt: '2026-01-20T00:00:00Z'
   }
@@ -104,7 +104,7 @@ export class StorageService {
     }
   }
 
-  static register(username: string, password: string, displayName?: string, avatar: string = '💾'): { success: boolean; user?: User; error?: string } {
+  static register(username: string, password: string, displayName?: string, avatar: string = 'disk'): { success: boolean; user?: User; error?: string } {
     const cleanUsername = username.trim().toLowerCase();
     if (!cleanUsername || cleanUsername.length < 3) {
       return { success: false, error: 'Username must be at least 3 characters.' };
@@ -126,7 +126,7 @@ export class StorageService {
       id: 'usr_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
       username: cleanUsername,
       displayName: displayName?.trim() || cleanUsername,
-      avatar: avatar || '💾',
+      avatar: avatar || 'disk',
       bio: 'DOS enthusiast and retro code craftsman.',
       createdAt: new Date().toISOString(),
       collections: []
@@ -147,7 +147,7 @@ export class StorageService {
       userId: newUser.id,
       name: 'Quick Access',
       description: 'My starred snippets and frequently retrieved DOS templates.',
-      icon: '⭐',
+      icon: 'star',
       snippetIds: ['tpl-mode13h-starter', 'tpl-3d-cube-c'],
       createdAt: new Date().toISOString()
     };

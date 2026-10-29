@@ -113,15 +113,15 @@ ${settings.autoexec.join('\n')}
   };
 
   return (
-    <div className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-xl">
-      <div className="flex flex-wrap items-center justify-between p-4 bg-zinc-950 border-b border-zinc-800 gap-3">
+    <div className="bg-white border border-[#ADBBDA]/70 rounded-2xl overflow-hidden shadow-sm block-pedestal">
+      <div className="flex flex-wrap items-center justify-between p-4 bg-[#EDE8F5]/60 border-b border-[#ADBBDA]/60 gap-3">
         <div className="flex items-center gap-2">
-          <Sliders className="w-5 h-5 text-emerald-400" />
+          <Sliders className="w-5 h-5 text-[#3D52A0]" />
           <div>
-            <h2 className="text-base font-bold font-mono text-zinc-100">
-              Interactive dosbox.conf Generator
+            <h2 className="text-base font-extrabold font-sans text-[#1E2548]">
+              ShelfStacky dosbox.conf Generator
             </h2>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-[#8697C4] font-medium">
               Tune CPU emulation speed, memory size, Sound Blaster 16 IRQ/DMA, and autoexec script.
             </p>
           </div>
@@ -130,14 +130,14 @@ ${settings.autoexec.join('\n')}
         <div className="flex items-center gap-2">
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg font-mono text-xs transition"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA] rounded-full font-sans text-xs font-semibold transition shadow-xs"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-zinc-400" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-[#3D52A0]" /> : <Copy className="w-3.5 h-3.5 text-[#8697C4]" />}
             {copied ? 'COPIED!' : 'COPY CONF'}
           </button>
           <button
             onClick={handleDownload}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-zinc-950 rounded-lg font-mono text-xs font-bold transition shadow"
+            className="flex items-center gap-1.5 px-4 py-1.5 bg-[#3D52A0] hover:bg-[#324382] text-white rounded-full font-sans text-xs font-bold transition shadow-xs"
           >
             <Download className="w-3.5 h-3.5" />
             DOWNLOAD dosbox.conf
@@ -145,18 +145,18 @@ ${settings.autoexec.join('\n')}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-zinc-800">
+      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#ADBBDA]/40">
         {/* Controls Form */}
-        <div className="p-5 space-y-4 bg-zinc-900/60">
+        <div className="p-5 space-y-4 bg-white">
           {/* CPU Cycles */}
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-zinc-300 flex items-center justify-between">
+            <label className="text-xs font-sans font-semibold text-[#1E2548] flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <Cpu className="w-3.5 h-3.5 text-amber-400" /> CPU Cycles (Speed)
+                <Cpu className="w-3.5 h-3.5 text-[#3D52A0]" /> CPU Cycles (Speed)
               </span>
-              <span className="text-emerald-400 font-bold">{settings.cycles}</span>
+              <span className="text-[#3D52A0] font-bold font-mono">{settings.cycles}</span>
             </label>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {['3000 (XT 8086)', '10000 (286)', '20000 (386DX)', 'max (486/Pentium)'].map(opt => {
                 const val = opt.split(' ')[0];
                 return (
@@ -164,10 +164,10 @@ ${settings.autoexec.join('\n')}
                     key={opt}
                     type="button"
                     onClick={() => setSettings({ ...settings, cycles: val })}
-                    className={`py-1.5 px-2 rounded text-xs font-mono border text-center transition ${
+                    className={`py-1.5 px-2 rounded-xl text-xs font-sans transition ${
                       settings.cycles === val
-                        ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300 font-bold'
-                        : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                        ? 'bg-[#3D52A0] text-white font-bold shadow-xs'
+                        : 'bg-[#EDE8F5]/40 border border-[#ADBBDA]/60 text-[#1E2548] hover:border-[#3D52A0]'
                     }`}
                   >
                     {opt}
@@ -180,11 +180,11 @@ ${settings.autoexec.join('\n')}
           {/* CPU Core & Memory */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-mono text-zinc-300">CPU Core</label>
+              <label className="text-xs font-sans font-semibold text-[#1E2548]">CPU Core</label>
               <select
                 value={settings.cpuCore}
                 onChange={e => setSettings({ ...settings, cpuCore: e.target.value })}
-                className="w-full px-3 py-1.5 bg-zinc-950 border border-zinc-800 rounded font-mono text-xs text-zinc-200"
+                className="w-full px-3 py-1.5 bg-[#EDE8F5]/40 border border-[#ADBBDA] rounded-xl font-sans text-xs text-[#1E2548] focus:outline-none focus:border-[#3D52A0]"
               >
                 <option value="dynamic">dynamic (JIT Recommended)</option>
                 <option value="normal">normal (Interpreted)</option>
@@ -194,13 +194,13 @@ ${settings.autoexec.join('\n')}
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-mono text-zinc-300 flex items-center gap-1">
-                <HardDrive className="w-3.5 h-3.5 text-sky-400" /> RAM Memory Size
+              <label className="text-xs font-sans font-semibold text-[#1E2548] flex items-center gap-1">
+                <HardDrive className="w-3.5 h-3.5 text-[#7091E6]" /> RAM Memory Size
               </label>
               <select
                 value={settings.memsize}
                 onChange={e => setSettings({ ...settings, memsize: Number(e.target.value) })}
-                className="w-full px-3 py-1.5 bg-zinc-950 border border-zinc-800 rounded font-mono text-xs text-zinc-200"
+                className="w-full px-3 py-1.5 bg-[#EDE8F5]/40 border border-[#ADBBDA] rounded-xl font-sans text-xs text-[#1E2548] focus:outline-none focus:border-[#3D52A0]"
               >
                 <option value={16}>16 MB (Standard DOS)</option>
                 <option value={32}>32 MB (Demoscene / Games)</option>
@@ -212,13 +212,13 @@ ${settings.autoexec.join('\n')}
           {/* Sound Card & Scaler */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-mono text-zinc-300 flex items-center gap-1">
-                <Volume2 className="w-3.5 h-3.5 text-purple-400" /> Sound Blaster Model
+              <label className="text-xs font-sans font-semibold text-[#1E2548] flex items-center gap-1">
+                <Volume2 className="w-3.5 h-3.5 text-[#3D52A0]" /> Sound Blaster Model
               </label>
               <select
                 value={settings.sbtype}
                 onChange={e => setSettings({ ...settings, sbtype: e.target.value })}
-                className="w-full px-3 py-1.5 bg-zinc-950 border border-zinc-800 rounded font-mono text-xs text-zinc-200"
+                className="w-full px-3 py-1.5 bg-[#EDE8F5]/40 border border-[#ADBBDA] rounded-xl font-sans text-xs text-[#1E2548] focus:outline-none focus:border-[#3D52A0]"
               >
                 <option value="sb16">Sound Blaster 16 (16-bit DMA 5)</option>
                 <option value="sbpro2">Sound Blaster Pro 2 (OPL3)</option>
@@ -228,13 +228,13 @@ ${settings.autoexec.join('\n')}
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-mono text-zinc-300 flex items-center gap-1">
-                <Monitor className="w-3.5 h-3.5 text-amber-400" /> Video Scaler
+              <label className="text-xs font-sans font-semibold text-[#1E2548] flex items-center gap-1">
+                <Monitor className="w-3.5 h-3.5 text-[#7091E6]" /> Video Scaler
               </label>
               <select
                 value={settings.scaler}
                 onChange={e => setSettings({ ...settings, scaler: e.target.value })}
-                className="w-full px-3 py-1.5 bg-zinc-950 border border-zinc-800 rounded font-mono text-xs text-zinc-200"
+                className="w-full px-3 py-1.5 bg-[#EDE8F5]/40 border border-[#ADBBDA] rounded-xl font-sans text-xs text-[#1E2548] focus:outline-none focus:border-[#3D52A0]"
               >
                 <option value="normal2x">normal2x (Crisp pixel double)</option>
                 <option value="hq2x">hq2x (High Quality Edge Smooth)</option>
@@ -246,26 +246,26 @@ ${settings.autoexec.join('\n')}
 
           {/* Autoexec custom script */}
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-zinc-300 flex items-center gap-1">
-              <Code className="w-3.5 h-3.5 text-emerald-400" /> [autoexec] Startup Batch Commands
+            <label className="text-xs font-sans font-semibold text-[#1E2548] flex items-center gap-1">
+              <Code className="w-3.5 h-3.5 text-[#3D52A0]" /> [autoexec] Startup Batch Commands
             </label>
             <textarea
               rows={4}
               value={settings.autoexec.join('\n')}
               onChange={e => setSettings({ ...settings, autoexec: e.target.value.split('\n') })}
-              className="w-full p-2 bg-zinc-950 border border-zinc-800 rounded font-mono text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+              className="w-full p-2.5 bg-[#EDE8F5]/40 border border-[#ADBBDA] rounded-xl font-mono text-xs text-[#1E2548] focus:outline-none focus:border-[#3D52A0]"
             />
           </div>
         </div>
 
-        {/* Live Preview Box */}
-        <div className="p-4 bg-zinc-950 flex flex-col justify-between">
+        {/* Live Preview Box - Deep architectural indigo chassis */}
+        <div className="p-5 bg-[#141A33] flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800 text-xs font-mono text-zinc-400">
+            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#2E3B70] text-xs font-mono text-[#8697C4]">
               <span>PREVIEW: dosbox.conf</span>
-              <span className="text-emerald-400">READY TO DROP IN</span>
+              <span className="text-[#7091E6] font-bold">READY TO DEPLOY</span>
             </div>
-            <pre className="font-mono text-xs text-zinc-300 max-h-[360px] overflow-y-auto leading-relaxed scrollbar-thin">
+            <pre className="font-mono text-xs text-[#EDE8F5] max-h-[360px] overflow-y-auto leading-relaxed scrollbar-thin">
               {generateConfContent()}
             </pre>
           </div>

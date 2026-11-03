@@ -52,14 +52,14 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full text-[#8697C4] hover:text-[#1E2548] hover:bg-white transition"
+            className="p-1.5 rounded-full text-[#8697C4] hover:text-[#1E2548] hover:bg-white transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto text-xs">
+        <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto text-xs font-sans">
           {shortcutGroups.map(group => (
             <div key={group.title} className="space-y-2">
               <h3 className="text-[11px] font-sans font-bold text-[#8697C4] uppercase tracking-wider">
@@ -67,7 +67,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
               </h3>
               <div className="space-y-2 bg-[#EDE8F5]/30 rounded-2xl p-3 border border-[#ADBBDA]/50">
                 {group.items.map((item, idx) => (
-                  <div key={idx} className="flex items-center justify-between py-1 text-[#1E2548] font-sans">
+                  <div key={idx} className="flex items-center justify-between py-1 text-[#1E2548]">
                     <span className="text-xs font-medium">{item.description}</span>
                     <div className="flex items-center gap-1 shrink-0 ml-3">
                       {item.keys.map((k, kIdx) => (
@@ -88,10 +88,10 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
 
         {/* Footer */}
         <div className="px-6 py-3 border-t border-[#ADBBDA]/40 bg-[#EDE8F5]/40 flex items-center justify-between text-[11px] text-[#8697C4] font-sans">
-          <span>Press <kbd className="px-1.5 py-0.5 bg-white border border-[#ADBBDA] rounded text-[#3D52A0] font-mono">Esc</kbd> anytime to close</span>
+          <span>Press <kbd className="px-1.5 py-0.5 bg-white border border-[#ADBBDA] rounded text-[#3D52A0] font-mono">Esc</kbd> anytime</span>
           <button
             onClick={onClose}
-            className="px-3.5 py-1 bg-[#3D52A0] hover:bg-[#324382] text-white rounded-full text-xs font-bold transition shadow-xs"
+            className="px-4 py-1 bg-[#3D52A0] hover:bg-[#324382] text-white rounded-full text-xs font-sans font-bold transition shadow-xs cursor-pointer"
           >
             Done
           </button>

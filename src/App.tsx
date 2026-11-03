@@ -18,19 +18,20 @@ import { ShortcutsModal } from './components/shortcuts/ShortcutsModal';
 import Stepper, { Step } from './Stepper';
 import TearTicket from './TearTicket';
 import { MonochromeIcon } from './components/common/MonochromeIcon';
+import { LanguageIcon } from './components/common/LanguageIcon';
 import { 
   Terminal, 
   Sparkles, 
   Filter, 
-  CheckCircle2,
-  Code2,
-  Sliders,
-  ChevronRight,
-  Keyboard,
-  HardDrive,
-  Play,
-  Ticket,
-  Download
+  CheckCircle2, 
+  Code2, 
+  Sliders, 
+  ChevronRight, 
+  Keyboard, 
+  HardDrive, 
+  Play, 
+  Ticket, 
+  Download 
 } from 'lucide-react';
 
 export default function App() {
@@ -163,7 +164,7 @@ export default function App() {
         return;
       }
 
-      // 2. Cmd+S / Ctrl+S: Save / Fork snippet to workspace
+      // 2. Cmd+S / Ctrl+S: Fork snippet
       if (isCmdOrCtrl && (e.key === 's' || e.key === 'S')) {
         e.preventDefault();
         if (selectedSnippet) {
@@ -249,10 +250,10 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen bg-[#EDE8F5] text-[#1E2548] flex flex-col font-sans selection:bg-[#7091E6]/30 selection:text-[#3D52A0]">
+    <div className="min-h-screen bg-[#EDE8F5] text-[#1E2548] flex flex-col font-sans selection:bg-[#3D52A0] selection:text-white">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 bg-white border border-[#ADBBDA] text-[#1E2548] rounded-full shadow-lg font-mono text-xs animate-in slide-in-from-bottom-3">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 bg-white border border-[#ADBBDA] text-[#1E2548] rounded-full shadow-lg font-mono text-xs animate-in slide-in-from-bottom-3">
           <CheckCircle2 className="w-4 h-4 text-[#3D52A0] shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -276,51 +277,68 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6">
-        {/* TAB 1: LIBRARY & TEMPLATES */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-12">
+        {/* TAB 1: LIBRARY & OVERVIEW */}
         {activeTab === 'library' && (
           <div className="space-y-8">
-            {/* FOUNDATIONS Giant Headline & Architectural Showcase (Matching Reference Image) */}
-            <div className="relative pt-4 pb-6 space-y-6">
-              <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-white border border-[#ADBBDA]/80 text-[#3D52A0] shadow-xs">
-                    ShelfStacky Editions • Winter '26
-                  </span>
-                  <span className="text-xs text-[#8697C4] font-bold hidden sm:inline">
-                    100+ Foundational Architecture Updates
-                  </span>
+            {/* Clean Hero Header */}
+            <div className="bg-white border border-[#ADBBDA]/70 rounded-3xl p-6 sm:p-8 block-pedestal shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EDE8F5] border border-[#ADBBDA] text-xs font-mono font-bold text-[#3D52A0]">
+                    <Sparkles className="w-3.5 h-3.5 text-[#3D52A0]" />
+                    <span>FOUNDATIONAL DOS STACKS (52 ARCHIVES)</span>
+                  </div>
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E2548] tracking-tight font-sans">
+                    ShelfStacky Foundations Edition
+                  </h1>
+                  <p className="text-xs sm:text-sm text-[#8697C4] leading-relaxed font-sans font-medium">
+                    The curated repository of Mode 13h VGA buffers, 3D wireframe math engines, demoscene shaders, and bare-metal PC speaker routines. Ready to inspect, test, download, and fork.
+                  </p>
                 </div>
 
-                {/* Giant Editorial Headline */}
-                <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black text-[#1E2548] tracking-tight uppercase select-none leading-none font-sans">
-                  FOUNDATIONS
-                </h1>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <button
+                    onClick={() => {
+                      if (selectedSnippet) handleRunInDosbox(selectedSnippet);
+                      else setActiveTab('runner');
+                    }}
+                    className="flex items-center gap-2 px-5 py-2.5 bg-[#3D52A0] hover:bg-[#324382] text-white text-xs font-bold font-sans rounded-full shadow-sm transition active:scale-95 cursor-pointer"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>Launch DOSBox Runner</span>
+                  </button>
 
-                <p className="text-sm sm:text-base text-[#8697C4] max-w-xl font-medium leading-relaxed font-sans">
-                  Elevate your retro development with 100+ foundational code stacks & x86 routines on ShelfStacky.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button
                     onClick={() => setShowWelcomeStepper(true)}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-[#3D52A0] text-white hover:bg-[#324382] transition shadow-xs cursor-pointer active:scale-95"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA] text-xs font-bold font-sans rounded-full shadow-xs transition active:scale-95 cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Setup Workspace</span>
                   </button>
+
                   <button
                     onClick={() => setShowTicketModal(true)}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-white text-[#3D52A0] border border-[#ADBBDA] hover:bg-[#EDE8F5] transition shadow-xs cursor-pointer active:scale-95"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA] text-xs font-bold font-sans rounded-full shadow-xs transition active:scale-95 cursor-pointer"
                   >
-                    <Ticket className="w-3.5 h-3.5 text-[#3D52A0]" />
+                    <Ticket className="w-3.5 h-3.5" />
                     <span>Admission Pass</span>
                   </button>
                 </div>
               </div>
+            </div>
 
-              {/* 3D Cubic Block Pedestals Showcase (Inspired by Reference Image Pedestals) */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-2">
+            {/* 3D Cubic Block Pedestals Showcase */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-xs font-sans">
+                <span className="text-[#1E2548] font-bold uppercase tracking-wider flex items-center gap-2">
+                  <Sparkles className="w-3.5 h-3.5 text-[#3D52A0]" />
+                  FOUNDATIONAL ARCHITECTURES
+                </span>
+                <span className="text-[#8697C4]">Direct x86 Hardware Ports</span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 {[
                   { title: 'Mode 13h VGA', tag: '0xA000:0000', icon: 'palette', desc: 'Direct video RAM buffer', id: 'tpl-mode13h-starter' },
                   { title: '3D Wireframe', tag: 'Matrix Math', icon: 'box', desc: 'Realtime Euler cube', id: 'tpl-3d-cube-c' },
@@ -337,19 +355,19 @@ export default function App() {
                         pcSpeaker.keyClick();
                       }
                     }}
-                    className={`p-4 rounded-2xl cursor-pointer transition-all duration-200 block-pedestal hover:-translate-y-1 ${
-                      selectedSnippet?.id === item.id ? 'ring-2 ring-[#3D52A0] shadow-md' : ''
+                    className={`p-4 rounded-2xl cursor-pointer transition-all duration-200 block-pedestal ${
+                      selectedSnippet?.id === item.id ? 'ring-2 ring-[#7091E6] border-[#3D52A0]' : 'bg-white border-[#ADBBDA]/70'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <div className="w-8 h-8 rounded-xl bg-white border border-[#ADBBDA]/60 flex items-center justify-center text-[#3D52A0] shadow-xs">
+                      <div className="w-8 h-8 rounded-lg bg-[#EDE8F5] border border-[#ADBBDA] flex items-center justify-center text-[#3D52A0]">
                         <MonochromeIcon name={item.icon} className="w-4 h-4 text-[#3D52A0]" />
                       </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white text-[#3D52A0] border border-[#ADBBDA]/60 font-bold">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA]/60 font-bold">
                         {item.tag}
                       </span>
                     </div>
-                    <div className="text-xs font-bold text-[#1E2548] tracking-tight">
+                    <div className="text-xs font-bold text-[#1E2548]">
                       {item.title}
                     </div>
                     <div className="text-[11px] text-[#8697C4] mt-0.5 truncate font-medium">
@@ -360,24 +378,45 @@ export default function App() {
               </div>
             </div>
 
-            {/* Spotlight Selected Template Card - Clean and Orderly */}
+            {/* Spotlight Selected Template Card */}
             {selectedSnippet && (
-              <div className="p-5 bg-white border border-[#ADBBDA]/70 rounded-2xl shadow-sm block-pedestal flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="space-y-1.5 max-w-2xl">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA]/60">
+              <div className="p-6 rounded-2xl bg-white border border-[#ADBBDA] block-pedestal shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA]">
                       SPOTLIGHT TEMPLATE
                     </span>
-                    <span className="text-xs font-mono font-bold text-[#8697C4]">
+                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase ${
+                      selectedSnippet.language === 'c'
+                        ? 'bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA]'
+                        : selectedSnippet.language === 'cpp'
+                        ? 'bg-[#E0E7FF] text-[#4338CA] border border-[#C7D2FE]'
+                        : 'bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A]'
+                    }`}>
+                      <LanguageIcon language={selectedSnippet.language} className="w-3 h-3" />
+                      <span>{selectedSnippet.language === 'csharp' ? 'C#' : selectedSnippet.language.toUpperCase()}</span>
+                    </span>
+                    <span className="text-xs font-mono text-[#8697C4]">
                       {selectedSnippet.compilerTarget}
                     </span>
                     <span className="text-xs font-mono text-[#8697C4]">
                       by @{selectedSnippet.author.username}
                     </span>
                   </div>
-                  <h2 className="text-lg font-extrabold font-sans text-[#1E2548]">
-                    {selectedSnippet.title}
-                  </h2>
+                  <div className="flex items-center gap-3">
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border shadow-xs ${
+                      selectedSnippet.language === 'c'
+                        ? 'bg-[#EDE8F5] text-[#3D52A0] border-[#ADBBDA]'
+                        : selectedSnippet.language === 'cpp'
+                        ? 'bg-[#E0E7FF] text-[#4338CA] border-[#C7D2FE]'
+                        : 'bg-[#FEF3C7] text-[#B45309] border-[#FDE68A]'
+                    }`}>
+                      <LanguageIcon language={selectedSnippet.language} className="w-5 h-5" />
+                    </div>
+                    <h2 className="text-xl font-extrabold font-sans text-[#1E2548] tracking-tight">
+                      {selectedSnippet.title}
+                    </h2>
+                  </div>
                   <p className="text-xs text-[#8697C4] font-medium line-clamp-2 leading-relaxed">
                     {selectedSnippet.description}
                   </p>
@@ -403,7 +442,7 @@ export default function App() {
                       URL.revokeObjectURL(url);
                       showToast(`Downloaded ${sourceFile.name}`);
                     }}
-                    className="flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA] rounded-full text-xs font-bold transition shadow-xs cursor-pointer active:scale-95"
+                    className="flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-[#EDE8F5] text-[#1E2548] border border-[#3D52A0]/40 rounded-full text-xs font-sans font-bold transition shadow-xs cursor-pointer active:scale-95"
                     title={`Download source file`}
                   >
                     <Download className="w-3.5 h-3.5 text-[#3D52A0]" />
@@ -416,7 +455,7 @@ export default function App() {
                       setActiveTab('runner');
                       pcSpeaker.keyClick();
                     }}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA] rounded-full text-xs font-bold transition shadow-xs cursor-pointer"
+                    className="flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA] rounded-full text-xs font-sans font-bold transition shadow-xs cursor-pointer"
                   >
                     <Code2 className="w-3.5 h-3.5 text-[#3D52A0]" />
                     <span>Inspect Code</span>
@@ -424,7 +463,7 @@ export default function App() {
 
                   <button
                     onClick={() => handleRunInDosbox(selectedSnippet)}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-[#3D52A0] hover:bg-[#324382] text-white rounded-full text-xs font-bold transition shadow-md shadow-[#3D52A0]/20 active:scale-95 cursor-pointer"
+                    className="flex items-center gap-1.5 px-5 py-2 bg-[#3D52A0] hover:bg-[#324382] text-white rounded-full text-xs font-sans font-bold transition shadow-xs active:scale-95 cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>Launch in DOSBox</span>
@@ -433,16 +472,16 @@ export default function App() {
               </div>
             )}
 
-            {/* Clean Filter Bar in Foundations Style */}
-            <div className="space-y-3 pt-4 border-t border-[#ADBBDA]/40">
+            {/* Filter Bar */}
+            <div className="space-y-3 pt-2">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 {/* Language Filters */}
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-                  <span className="text-xs font-medium text-[#8697C4] mr-1 flex items-center gap-1">
-                    <Filter className="w-3 h-3 text-[#3D52A0]" /> Language:
+                  <span className="text-xs font-sans font-bold text-[#8697C4] mr-1 flex items-center gap-1">
+                    <Filter className="w-3 h-3 text-[#3D52A0]" /> Lang:
                   </span>
                   {[
-                    { id: 'all', label: 'All' },
+                    { id: 'all', label: 'All Stacks' },
                     { id: 'c', label: 'C (Turbo C)' },
                     { id: 'cpp', label: 'C++ (DJGPP)' },
                     { id: 'csharp', label: 'C# (Cosmos)' }
@@ -453,10 +492,10 @@ export default function App() {
                         setSelectedLanguage(lang.id);
                         pcSpeaker.keyClick();
                       }}
-                      className={`px-3 py-1 rounded-full text-xs font-medium transition ${
+                      className={`px-3 py-1 rounded-full text-xs font-sans transition cursor-pointer ${
                         selectedLanguage === lang.id
                           ? 'bg-[#3D52A0] text-white font-bold shadow-xs'
-                          : 'bg-white hover:bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA]/60'
+                          : 'bg-white hover:bg-[#EDE8F5] text-[#8697C4] border border-[#ADBBDA]'
                       }`}
                     >
                       {lang.label}
@@ -466,11 +505,11 @@ export default function App() {
 
                 {/* Sort selector */}
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-[#8697C4]">Sort:</span>
+                  <span className="text-xs font-sans text-[#8697C4]">Sort:</span>
                   <select
                     value={sortBy}
                     onChange={e => setSortBy(e.target.value as any)}
-                    className="px-3 py-1 bg-white border border-[#ADBBDA]/70 rounded-full text-xs text-[#3D52A0] font-medium focus:outline-none focus:border-[#7091E6] shadow-xs"
+                    className="px-3 py-1 bg-white border border-[#ADBBDA] rounded-full text-xs text-[#1E2548] font-sans focus:outline-none focus:border-[#3D52A0] shadow-xs cursor-pointer"
                   >
                     <option value="popular">Most Starred</option>
                     <option value="recent">Recently Added</option>
@@ -496,10 +535,10 @@ export default function App() {
                       setSelectedCategory(cat.id);
                       pcSpeaker.keyClick();
                     }}
-                    className={`px-3 py-0.5 rounded-full text-[11px] whitespace-nowrap transition ${
+                    className={`px-3 py-0.5 rounded-full text-[11px] font-sans whitespace-nowrap transition cursor-pointer ${
                       selectedCategory === cat.id
-                        ? 'bg-[#7091E6] text-white font-semibold shadow-xs'
-                        : 'bg-white/80 hover:bg-white text-[#8697C4] border border-[#ADBBDA]/50'
+                        ? 'bg-[#7091E6] text-white font-bold shadow-xs'
+                        : 'bg-white hover:bg-[#EDE8F5] text-[#8697C4] border border-[#ADBBDA]'
                     }`}
                   >
                     {cat.label}
@@ -510,17 +549,17 @@ export default function App() {
 
             {/* Snippets Grid */}
             <div>
-              <div className="flex items-center justify-between mb-3 text-xs">
-                <span className="text-[#1E2548] font-extrabold uppercase tracking-wider">
+              <div className="flex items-center justify-between mb-3 text-xs font-sans">
+                <span className="text-[#1E2548] font-bold uppercase tracking-wider">
                   FOUNDATIONAL TEMPLATES ({filteredSnippets.length})
                 </span>
-                <span className="text-[#8697C4] font-medium">
+                <span className="text-[#8697C4]">
                   Ready to copy, download, and fork
                 </span>
               </div>
 
               {filteredSnippets.length === 0 ? (
-                <div className="text-center py-12 bg-white/90 border border-[#ADBBDA] rounded-2xl space-y-2 font-mono shadow-xs">
+                <div className="text-center py-16 bg-white border border-[#ADBBDA] rounded-2xl space-y-3 font-sans shadow-xs">
                   <div className="text-sm font-semibold text-[#1E2548]">
                     No matching snippets found
                   </div>
@@ -533,13 +572,13 @@ export default function App() {
                       setSelectedCategory('all');
                       setSearchQuery('');
                     }}
-                    className="px-4 py-1.5 bg-[#3D52A0] text-white rounded-full text-xs hover:bg-[#324382] transition mt-2 font-sans font-medium"
+                    className="px-4 py-1.5 bg-[#3D52A0] text-white rounded-full text-xs font-bold hover:bg-[#324382] transition mt-2 cursor-pointer"
                   >
                     Reset Filters
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {filteredSnippets.map(snip => (
                     <SnippetCard
                       key={snip.id}
@@ -569,14 +608,14 @@ export default function App() {
                   <Terminal className="w-5 h-5 text-[#3D52A0]" />
                   DOS Terminal & Hardware Runner
                 </h1>
-                <p className="text-xs text-[#8697C4] font-medium">
+                <p className="text-xs text-[#8697C4] font-medium font-sans">
                   Execute Mode 13h routines, demoscene simulations, or type MS-DOS commands at the prompt.
                 </p>
               </div>
 
               {/* Template selector dropdown */}
               <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-[#8697C4]">Program:</span>
+                <span className="text-xs font-sans text-[#8697C4]">Program:</span>
                 <select
                   value={runningSnippet?.id || ''}
                   onChange={e => {
@@ -587,7 +626,7 @@ export default function App() {
                       pcSpeaker.bootChime();
                     }
                   }}
-                  className="px-3 py-1.5 bg-white border border-[#ADBBDA] rounded-full text-xs font-sans text-[#1E2548] font-medium focus:outline-none focus:border-[#3D52A0] shadow-xs"
+                  className="px-3.5 py-1.5 bg-white border border-[#ADBBDA] rounded-full text-xs font-sans text-[#1E2548] font-medium focus:outline-none focus:border-[#3D52A0] shadow-xs cursor-pointer"
                 >
                   {snippets.map(s => (
                     <option key={s.id} value={s.id}>
@@ -615,25 +654,25 @@ export default function App() {
                   onSelectSnippet={setSelectedSnippet}
                 />
 
-                <div className="p-3.5 bg-white border border-[#ADBBDA]/60 rounded-2xl text-xs font-mono text-[#8697C4] space-y-1 shadow-xs">
+                <div className="p-3.5 bg-white border border-[#ADBBDA] rounded-2xl text-xs font-mono text-[#8697C4] space-y-1 block-pedestal shadow-xs">
                   <div className="text-[#3D52A0] font-bold flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#7091E6]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#3D52A0]" />
                     <span>Direct Hardware Memory:</span>
                   </div>
                   <p className="text-[11px] text-[#8697C4]">
-                    VGA: <code className="text-[#3D52A0] font-bold">0xA000:0000</code> • Text: <code className="text-[#3D52A0] font-bold">0xB800:0000</code> • PIT: <code className="text-[#3D52A0] font-bold">Port 0x43</code>
+                    VGA: <code className="text-[#1E2548] font-bold">0xA000:0000</code> • Text: <code className="text-[#1E2548] font-bold">0xB800:0000</code> • PIT: <code className="text-[#1E2548] font-bold">Port 0x43</code>
                   </p>
                 </div>
               </div>
             </div>
 
             {/* Quick Demo Presets */}
-            <div className="p-5 bg-white border border-[#ADBBDA]/70 rounded-2xl space-y-3 block-pedestal">
-              <h3 className="text-xs font-sans font-extrabold text-[#1E2548] uppercase tracking-wider flex items-center gap-1.5">
+            <div className="p-5 bg-white border border-[#ADBBDA] rounded-2xl space-y-3 block-pedestal shadow-xs">
+              <h3 className="text-xs font-sans font-bold text-[#1E2548] uppercase tracking-wider flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5 text-[#3D52A0]" />
                 Foundational Hardware Presets
               </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-sans">
                 {[
                   { name: '3D Wireframe Cube', type: 'cube', id: 'tpl-3d-cube-c' },
                   { name: 'Demoscene Fire', type: 'fire', id: 'tpl-fire-demoscene' },
@@ -650,7 +689,7 @@ export default function App() {
                       const snip = snippets.find(s => s.id === item.id);
                       if (snip) handleRunInDosbox(snip);
                     }}
-                    className="p-3 bg-white hover:bg-[#EDE8F5]/60 border border-[#ADBBDA]/60 hover:border-[#3D52A0] rounded-xl text-left transition shadow-xs group"
+                    className="p-3 bg-[#EDE8F5]/50 hover:bg-[#EDE8F5] border border-[#ADBBDA] hover:border-[#7091E6] rounded-xl text-left transition shadow-xs group cursor-pointer"
                   >
                     <div className="font-bold text-[#1E2548] group-hover:text-[#3D52A0] truncate transition">
                       {item.name}
@@ -672,7 +711,7 @@ export default function App() {
               <h1 className="text-xl font-extrabold font-sans text-[#1E2548]">
                 Personal Script Collections
               </h1>
-              <p className="text-xs text-[#8697C4] font-medium">
+              <p className="text-xs text-[#8697C4] font-medium font-sans">
                 Store, bookmark, and retrieve your custom DOS snippets and forked routines.
               </p>
             </div>
@@ -701,7 +740,7 @@ export default function App() {
                 <Sliders className="w-5 h-5 text-[#3D52A0]" />
                 dosbox.conf Generator
               </h1>
-              <p className="text-xs text-[#8697C4] font-medium">
+              <p className="text-xs text-[#8697C4] font-medium font-sans">
                 Configure CPU cycles, memory, sound card, and autoexec startup scripts.
               </p>
             </div>
@@ -717,7 +756,7 @@ export default function App() {
               <h1 className="text-xl font-extrabold font-sans text-[#1E2548]">
                 Cloudflare Edge & Supabase Integration
               </h1>
-              <p className="text-xs text-[#8697C4] font-medium">
+              <p className="text-xs text-[#8697C4] font-medium font-sans">
                 Edge cache rules, latency benchmarks, and remote database sync.
               </p>
             </div>
@@ -770,7 +809,7 @@ export default function App() {
         defaultTab={legalDefaultTab}
       />
 
-      {/* Onboarding Stepper Modal - Executes when user enters the web */}
+      {/* Onboarding Stepper Modal - Accessible via Setup Wizard button */}
       {showWelcomeStepper && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E2548]/40 backdrop-blur-md animate-in fade-in duration-200">
           <Stepper
@@ -821,78 +860,67 @@ export default function App() {
               <div className="space-y-2 py-2">
                 <h3 className="text-lg font-extrabold font-sans text-[#1E2548]">Choose a plan</h3>
                 <p className="text-xs text-[#8697C4] font-medium font-sans">You can change this at any time.</p>
-                <div className="p-3.5 bg-[#EDE8F5]/50 border border-[#ADBBDA] rounded-2xl flex items-center justify-between text-xs font-sans mt-2 shadow-xs">
+                <div className="p-3.5 bg-[#EDE8F5]/40 border border-[#ADBBDA] rounded-2xl flex items-center justify-between text-xs font-sans mt-2 shadow-xs">
                   <div>
                     <div className="font-extrabold text-[#1E2548]">Community Developer</div>
                     <div className="text-[11px] text-[#8697C4] font-medium">Full templates, offline runner & zero-email accounts</div>
                   </div>
-                  <span className="font-bold text-[#3D52A0] px-2.5 py-0.5 rounded-full bg-white border border-[#ADBBDA]/60">FREE</span>
+                  <span className="font-bold text-[#3D52A0] px-2.5 py-0.5 rounded-full bg-white border border-[#ADBBDA] font-mono">FREE</span>
                 </div>
               </div>
             </Step>
             <Step title="Profile">
               <div className="space-y-2 py-2">
-                <h3 className="text-lg font-extrabold font-sans text-[#1E2548]">What should we call you?</h3>
+                <h3 className="text-lg font-extrabold font-sans text-[#1E2548]">Setup handle</h3>
+                <p className="text-xs text-[#8697C4] font-medium font-sans">Enter a handle to personalize your workspace.</p>
                 <input
-                  placeholder="Your name"
+                  type="text"
+                  placeholder="e.g., retro_coder"
                   value={stepperName}
-                  onChange={e => setStepperName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#ADBBDA] rounded-xl text-sm text-[#1E2548] font-sans focus:outline-none focus:border-[#3D52A0] placeholder:text-[#8697C4] shadow-xs"
-                  autoFocus
+                  onChange={(e) => setStepperName(e.target.value)}
+                  className="w-full px-3.5 py-2 mt-2 bg-white border border-[#ADBBDA] rounded-xl text-xs font-sans focus:outline-none focus:border-[#3D52A0] text-[#1E2548]"
                 />
-                <p className="text-[11px] font-sans text-[#8697C4]">
-                  Optional. No email required. Used for your local and community author tag.
-                </p>
               </div>
             </Step>
-            <Step title="Review">
+            <Step title="Done">
               <div className="space-y-2 py-2">
-                <h3 className="text-lg font-extrabold font-sans text-[#1E2548]">Looking good</h3>
-                <p className="text-xs text-[#8697C4] font-medium font-sans">Complete setup to open your workspace.</p>
-                <div className="p-3.5 bg-[#EDE8F5]/60 border border-[#ADBBDA] rounded-2xl space-y-1.5 font-sans text-xs mt-2 shadow-xs">
-                  <div className="flex justify-between">
-                    <span className="text-[#8697C4]">Handle:</span>
-                    <span className="text-[#1E2548] font-bold">@{stepperName || 'guest_coder'}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#8697C4]">Plan:</span>
-                    <span className="text-[#3D52A0] font-bold">Community Developer</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#8697C4]">Status:</span>
-                    <span className="text-[#7091E6] font-bold">Ready</span>
-                  </div>
+                <div className="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-1 shadow-xs">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                 </div>
+                <h3 className="text-lg font-extrabold font-sans text-[#1E2548]">You're all set!</h3>
+                <p className="text-xs text-[#8697C4] font-medium leading-relaxed font-sans">
+                  Click complete to finish onboarding and claim your admission pass ticket.
+                </p>
               </div>
             </Step>
           </Stepper>
         </div>
       )}
 
-      {/* TearTicket Admission Modal - Displayed after executing the onboarding code */}
+      {/* TearTicket Admission Modal (Compact & Centered) */}
       {showTicketModal && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-[#1E2548]/60 backdrop-blur-md animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-full max-w-[340px] flex items-center justify-between mb-3">
-            <span className="text-xs font-sans font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#7091E6] animate-pulse"></span>
-              ShelfStacky Admission Pass
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-[#1E2548]/50 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="flex items-center justify-between w-full max-w-[360px] mb-3 px-1">
+            <span className="text-xs font-sans font-bold text-white flex items-center gap-1.5">
+              <Ticket className="w-4 h-4 text-[#ADBBDA]" />
+              <span>Admission Pass</span>
             </span>
             <button
               onClick={() => setShowTicketModal(false)}
-              className="px-3 py-1 bg-white hover:bg-[#EDE8F5] text-[#3D52A0] rounded-full text-xs font-sans font-bold border border-[#ADBBDA] transition shadow-xs cursor-pointer"
+              className="text-xs text-[#ADBBDA] hover:text-white px-2 py-0.5 rounded-full bg-white/10 hover:bg-white/20 transition cursor-pointer"
             >
-              Close (Esc)
+              Close
             </button>
           </div>
 
           <TearTicket
             image="/spectrum.jpg"
-            imageAlt="Visitors in a walkway of coloured glass"
+            imageAlt="ShelfStacky Pass"
             stub={
-              <div className="space-y-0.5">
-                <h3 className="font-extrabold text-white text-xs font-sans">Admit one</h3>
-                <p className="text-[10px] text-zinc-300 leading-tight font-sans">Rooftop gallery · Until 30 Nov</p>
-                <span className="text-[9px] text-[#ADBBDA] font-mono font-bold block pt-0.5">No. 284619</span>
+              <div className="flex flex-col items-center justify-center h-full text-center p-2 text-white">
+                <div className="text-[10px] font-mono tracking-widest uppercase opacity-75">PASS</div>
+                <div className="text-sm font-extrabold font-sans">SHELF</div>
+                <div className="text-[10px] font-mono text-[#ADBBDA] mt-1 font-bold">#284619</div>
               </div>
             }
             orientation="horizontal"

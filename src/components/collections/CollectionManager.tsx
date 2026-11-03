@@ -12,6 +12,7 @@ import {
   Folder
 } from 'lucide-react';
 import { MonochromeIcon } from '../common/MonochromeIcon';
+import { LanguageIcon } from '../common/LanguageIcon';
 import JSZip from 'jszip';
 
 interface CollectionManagerProps {
@@ -346,10 +347,15 @@ export const CollectionManager: React.FC<CollectionManagerProps> = ({
                         className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#ADBBDA]/60 hover:border-[#3D52A0] cursor-pointer transition group shadow-xs"
                       >
                         <div className="flex items-center gap-2.5 truncate">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-sans font-bold uppercase ${
-                            snippet.language === 'c' ? 'bg-[#EDE8F5] text-[#3D52A0] border border-[#ADBBDA]/60' : 'bg-[#EDE8F5] text-[#7091E6] border border-[#ADBBDA]/60'
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-sans font-bold uppercase ${
+                            snippet.language === 'c' 
+                              ? 'bg-[#3D52A0]/10 text-[#3D52A0] border border-[#3D52A0]/25' 
+                              : snippet.language === 'cpp'
+                              ? 'bg-[#7091E6]/15 text-[#3D52A0] border border-[#7091E6]/35'
+                              : 'bg-[#ADBBDA]/30 text-[#1E2548] border border-[#ADBBDA]'
                           }`}>
-                            {snippet.language}
+                            <LanguageIcon language={snippet.language} className="w-2.5 h-2.5 shrink-0" />
+                            <span>{snippet.language === 'csharp' ? 'C#' : snippet.language.toUpperCase()}</span>
                           </span>
                           <span className="text-xs font-sans font-bold text-[#1E2548] group-hover:text-[#3D52A0] transition truncate">
                             {snippet.title}
